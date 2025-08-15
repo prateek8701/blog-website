@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog - Bootstrap 5 Layout</title>
+    
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+        
+        .navbar {
+            background: rgba(33, 37, 41, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #0056b3, #004085);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+        
+        .footer {
+            background: rgba(33, 37, 41, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .social-icon {
+            font-size: 1.5rem;
+            margin: 0 15px;
+            color: #6c757d;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            color: #007bff;
+        }
+        
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-blog me-2"></i>MyBlog
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signupModal">
+                        <i class="fas fa-user-plus me-1"></i>Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container text-center">
+            <h1 class="display-3 fw-bold mb-4">Welcome to My Blog</h1>
+            <p class="lead mb-4">Discover amazing stories, insights, and inspiration</p>
+            <a href="#blog" class="btn btn-primary btn-lg">Explore Posts</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+        <div class="content-wrapper">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="text-center text-lg-start">
+                        <h2 class="display-5 fw-bold text-white mb-4">About MyBlog</h2>
+                        <p class="lead text-white-50 mb-4">
+                            Welcome to MyBlog, your gateway to knowledge, creativity, and technological innovation. 
+                            We're passionate about sharing insights that inspire and educate.
+                        </p>
+                        <p class="text-white-50 mb-4">
+                            Founded with the mission to bridge the gap between complex technology concepts and everyday understanding, 
+                            our blog serves as a platform for developers, designers, and tech enthusiasts to explore, learn, and grow together.
+                        </p>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="border border-white border-opacity-25 rounded p-3 mb-3">
+                                    <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                                    <h6 class="text-white mb-1">Community</h6>
+                                    <small class="text-white-50">10K+ Readers</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border border-white border-opacity-25 rounded p-3 mb-3">
+                                    <i class="fas fa-article fa-2x text-success mb-2"></i>
+                                    <h6 class="text-white mb-1">Articles</h6>
+                                    <small class="text-white-50">500+ Posts</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border border-white border-opacity-25 rounded p-3 mb-3">
+                                    <i class="fas fa-award fa-2x text-warning mb-2"></i>
+                                    <h6 class="text-white mb-1">Awards</h6>
+                                    <small class="text-white-50">15+ Recognitions</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="card h-100 border-0" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-code fa-3x text-primary mb-3"></i>
+                                    <h5 class="card-title text-white">Web Development</h5>
+                                    <p class="card-text text-white-50">Modern frameworks, best practices, and cutting-edge techniques</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card h-100 border-0" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-mobile-alt fa-3x text-success mb-3"></i>
+                                    <h5 class="card-title text-white">Mobile Apps</h5>
+                                    <p class="card-text text-white-50">Cross-platform development and mobile-first design</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card h-100 border-0" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-palette fa-3x text-warning mb-3"></i>
+                                    <h5 class="card-title text-white">UI/UX Design</h5>
+                                    <p class="card-text text-white-50">User experience, visual design, and accessibility</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card h-100 border-0" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                                    <h5 class="card-title text-white">Data Science</h5>
+                                    <p class="card-text text-white-50">Analytics, machine learning, and data visualization</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Section -->
+            <div class="row mt-5 pt-5">
+                <div class="col-12 text-center mb-5">
+                    <h3 class="display-6 fw-bold text-white">Meet Our Team</h3>
+                    <p class="lead text-white-50">The passionate minds behind MyBlog</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-0 text-center" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+                        <div class="card-body">
+                            <div class="avatar-placeholder mb-3">
+                                <i class="fas fa-user-circle fa-4x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Sarah Johnson</h5>
+                            <p class="text-muted">Lead Developer</p>
+                            <p class="card-text small">Full-stack developer with 8+ years of experience in modern web technologies.</p>
+                            <div class="social-links">
+                                <a href="#" class="text-muted me-2"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-muted me-2"><i class="fab fa-github"></i></a>
+                                <a href="#" class="text-muted"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-0 text-center" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+                        <div class="card-body">
+                            <div class="avatar-placeholder mb-3">
+                                <i class="fas fa-user-circle fa-4x text-success"></i>
+                            </div>
+                            <h5 class="card-title">Mike Chen</h5>
+                            <p class="text-muted">UI/UX Designer</p>
+                            <p class="card-text small">Creative designer focused on user experience and modern interface design.</p>
+                            <div class="social-links">
+                                <a href="#" class="text-muted me-2"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-muted me-2"><i class="fab fa-dribbble"></i></a>
+                                <a href="#" class="text-muted"><i class="fab fa-behance"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-0 text-center" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+                        <div class="card-body">
+                            <div class="avatar-placeholder mb-3">
+                                <i class="fas fa-user-circle fa-4x text-warning"></i>
+                            </div>
+                            <h5 class="card-title">Emily Rodriguez</h5>
+                            <p class="text-muted">Content Strategist</p>
+                            <p class="card-text small">Expert in creating engaging content that educates and inspires our readers.</p>
+                            <div class="social-links">
+                                <a href="#" class="text-muted me-2"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-muted me-2"><i class="fab fa-medium"></i></a>
+                                <a href="#" class="text-muted"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-0 text-center" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+                        <div class="card-body">
+                            <div class="avatar-placeholder mb-3">
+                                <i class="fas fa-user-circle fa-4x text-info"></i>
+                            </div>
+                            <h5 class="card-title">David Kim</h5>
+                            <p class="text-muted">Data Scientist</p>
+                            <p class="card-text small">Specialist in machine learning and data analysis for tech insights.</p>
+                            <div class="social-links">
+                                <a href="#" class="text-muted me-2"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-muted me-2"><i class="fab fa-github"></i></a>
+                                <a href="#" class="text-muted"><i class="fab fa-kaggle"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission & Values -->
+            <div class="row mt-5 pt-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+                        <div class="card-body">
+                            <h4 class="card-title text-primary mb-3">
+                                <i class="fas fa-bullseye me-2"></i>Our Mission
+                            </h4>
+                            <p class="card-text">
+                                To democratize technology knowledge by providing accessible, high-quality content that empowers 
+                                individuals to learn, grow, and succeed in the digital age. We believe that technology should be 
+                                inclusive and accessible to everyone, regardless of their background or experience level.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+                        <div class="card-body">
+                            <h4 class="card-title text-success mb-3">
+                                <i class="fas fa-heart me-2"></i>Our Values
+                            </h4>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Quality over quantity</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Community-driven learning</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Innovation and creativity</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Accessibility for all</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Continuous improvement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Posts Section -->
+    <section class="container" id="blog">
+        <div class="content-wrapper">
+            <h2 class="text-center mb-5 text-white fw-bold">Latest Blog Posts</h2>
+            
+            <div class="row g-4">
+                <!-- Blog Post 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" class="card-img-top" alt="Blog Post 1">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Getting Started with Web Development</h5>
+                            <p class="card-text">Learn the fundamentals of web development and start your journey as a developer with this comprehensive guide.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" class="card-img-top" alt="Blog Post 2">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Modern CSS Techniques</h5>
+                            <p class="card-text">Explore advanced CSS techniques including Grid, Flexbox, and modern animations to create stunning websites.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d9b1d4a7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" class="card-img-top" alt="Blog Post 3">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">JavaScript Best Practices</h5>
+                            <p class="card-text">Master JavaScript with these essential best practices, design patterns, and modern ES6+ features.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" class="card-img-top" alt="Blog Post 4">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Responsive Design Principles</h5>
+                            <p class="card-text">Create websites that look great on all devices with these responsive design principles and techniques.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" class="card-img-top" alt="Blog Post 5">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Mobile App Development</h5>
+                            <p class="card-text">Dive into mobile app development with React Native and learn to build cross-platform applications.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2025&q=80" class="card-img-top" alt="Blog Post 6">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Data Science Fundamentals</h5>
+                            <p class="card-text">Explore the world of data science and learn how to extract insights from data using modern tools.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>MyBlog</h5>
+                    <p>Sharing knowledge and inspiring creativity through technology.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="mb-0">&copy; 2024 MyBlog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login to Your Account
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </button>
+                        </div>
+                    </form>
+                    <hr class="my-3">
+                    <div class="text-center">
+                        <p class="mb-2">Don't have an account?</p>
+                        <button type="button" class="btn btn-link" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#signupModal">
+                            Sign up here
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-link text-muted">Forgot password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="signupModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>Create New Account
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="signupEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="signupPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="signupPassword" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="birthDate" class="form-label">Date of Birth</label>
+                            <input type="date" class="form-control" id="birthDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userType" class="form-label">Account Type</label>
+                            <select class="form-select" id="userType" required>
+                                <option value="">Choose account type...</option>
+                                <option value="reader">Reader</option>
+                                <option value="author">Author</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                            <label class="form-check-label" for="termsCheck">
+                                I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="newsletterCheck">
+                            <label class="form-check-label" for="newsletterCheck">
+                                Subscribe to our newsletter for updates
+                            </label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </div>
+                    </form>
+                    <hr class="my-3">
+                    <div class="text-center">
+                        <p class="mb-2">Already have an account?</p>
+                        <button type="button" class="btn btn-link" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            Login here
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal (shown after login) -->
+    <div class="modal fade" id="userProfileModal" tabindex="-1" aria-labelledby="userProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="userProfileModalLabel">
+                        <i class="fas fa-user me-2"></i>User Profile
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="avatar-placeholder mb-3">
+                            <i class="fas fa-user-circle fa-4x text-primary"></i>
+                        </div>
+                        <h6 id="profileName">Welcome, User!</h6>
+                        <p class="text-muted" id="profileEmail">user@example.com</p>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="border rounded p-3">
+                                <h6 class="mb-1">Posts</h6>
+                                <span class="badge bg-primary">0</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="border rounded p-3">
+                                <h6 class="mb-1">Comments</h6>
+                                <span class="badge bg-success">0</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="border rounded p-3">
+                                <h6 class="mb-1">Likes</h6>
+                                <span class="badge bg-warning">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-3">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-edit me-2"></i>Edit Profile
+                        </button>
+                        <button class="btn btn-outline-secondary">
+                            <i class="fas fa-cog me-2"></i>Settings
+                        </button>
+                        <button class="btn btn-outline-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Authentication JavaScript -->
+    <script>
+        // User state management
+        let currentUser = null;
+        let isLoggedIn = false;
+
+        // DOM elements
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const loginBtn = document.querySelector('[data-bs-target="#loginModal"]');
+        const signupBtn = document.querySelector('[data-bs-target="#signupModal"]');
+
+        // Check if user is already logged in (from localStorage)
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('blogUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isLoggedIn = true;
+                updateUIForLoggedInUser();
+            }
+        }
+
+        // Update UI for logged-in user
+        function updateUIForLoggedInUser() {
+            if (isLoggedIn && currentUser) {
+                // Replace login/signup buttons with user profile button
+                const authButtons = document.querySelector('.d-flex');
+                authButtons.innerHTML = `
+                    <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#userProfileModal">
+                        <i class="fas fa-user me-1"></i>${currentUser.firstName}
+                    </button>
+                    <button class="btn btn-danger" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </button>
+                `;
+                
+                // Update profile modal
+                document.getElementById('profileName').textContent = `Welcome, ${currentUser.firstName} ${currentUser.lastName}!`;
+                document.getElementById('profileEmail').textContent = currentUser.email;
+            }
+        }
+
+        // Handle login form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+      
+            if (email && password) {
+                
+                currentUser = {
+                    email: email,
+                    firstName: 'Demo',
+                    lastName: 'User',
+                    username: 'demo_user',
+                    userType: 'reader'
+                };
+                
+                isLoggedIn = true;
+                
+                // Save to localStorage if remember me is checked
+                if (rememberMe) {
+                    localStorage.setItem('blogUser', JSON.stringify(currentUser));
+                }
+                
+                // Update UI
+                updateUIForLoggedInUser();
+                
+                // Close modal and show success message
+                const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                loginModal.hide();
+                
+                showNotification('Login successful! Welcome back.', 'success');
+                
+                // Clear form
+                loginForm.reset();
+            } else {
+                showNotification('Please fill in all required fields.', 'error');
+            }
+        });
+
+        // Handle signup form submission
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('signupEmail').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const birthDate = document.getElementById('birthDate').value;
+            const userType = document.getElementById('userType').value;
+            const termsCheck = document.getElementById('termsCheck').checked;
+
+            // Validation
+            if (!firstName || !lastName || !email || !username || !password || !confirmPassword || !birthDate || !userType || !termsCheck) {
+                showNotification('Please fill in all required fields and accept terms.', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match.', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters long.', 'error');
+                return;
+            }
+
+            // Simulate successful signup
+            currentUser = {
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                username: username,
+                userType: userType,
+                birthDate: birthDate
+            };
+            
+            isLoggedIn = true;
+            
+            // Save to localStorage
+            localStorage.setItem('blogUser', JSON.stringify(currentUser));
+            
+            // Update UI
+            updateUIForLoggedInUser();
+            
+            // Close modal and show success message
+            const signupModal = bootstrap.Modal.getInstance(document.getElementById('signupModal'));
+            signupModal.hide();
+            
+            showNotification('Account created successfully! Welcome to MyBlog.', 'success');
+            
+            // Clear form
+            signupForm.reset();
+        });
+
+        // Handle logout
+        function logout() {
+            currentUser = null;
+            isLoggedIn = false;
+            localStorage.removeItem('blogUser');
+            
+            // Reset UI to login/signup buttons
+            const authButtons = document.querySelector('.d-flex');
+            authButtons.innerHTML = `
+                <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    <i class="fas fa-sign-in-alt me-1"></i>Login
+                </button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signupModal">
+                    <i class="fas fa-user-plus me-1"></i>Sign Up
+                </button>
+                `;
+            
+            showNotification('Logged out successfully.', 'info');
+        }
+
+        // Show notification function
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+
+        // Add some demo users for testing
+        const demoUsers = [
+            { email: 'demo@example.com', password: 'demo123', firstName: 'Demo', lastName: 'User' },
+            { email: 'admin@example.com', password: 'admin123', firstName: 'Admin', lastName: 'User' }
+        ];
+
+        // Enhanced login validation (check against demo users)
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            // Check against demo users
+            const demoUser = demoUsers.find(user => user.email === email && user.password === password);
+            
+            if (demoUser) {
+                currentUser = {
+                    email: demoUser.email,
+                    firstName: demoUser.firstName,
+                    lastName: demoUser.lastName,
+                    username: demoUser.email.split('@')[0],
+                    userType: demoUser.email.includes('admin') ? 'admin' : 'reader'
+                };
+                
+                isLoggedIn = true;
+                
+                if (rememberMe) {
+                    localStorage.setItem('blogUser', JSON.stringify(currentUser));
+                }
+                
+                updateUIForLoggedInUser();
+                
+                const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                loginModal.hide();
+                
+                showNotification(`Login successful! Welcome back, ${demoUser.firstName}.`, 'success');
+                loginForm.reset();
+            } else {
+                showNotification('Invalid email or password. Try demo@example.com / demo123 or admin@example.com / admin123', 'error');
+            }
+        });
+    </script>
+</body>
+</html>  
