@@ -1,0 +1,5 @@
+In this task, we will build a responsive blog layout using Bootstrap 5. The goal is to practice integrating Bootstrap’s prebuilt components (navbar, cards, footer) and utility classes to create a professional-looking blog page that adapts seamlessly to various screen sizes.
+
+we will start by linking the Bootstrap 5 CSS and JS CDN in your index.html file. Then, create a navigation bar with a brand name and navigation links using Bootstrap’s navbar classes. The main content will be a grid layout of cards, each representing a blog post with an image, title, short description, and a “Read More” button. The grid will be responsive, ensuring the number of columns adjusts automatically based on the screen size.
+
+A footer will be added at the bottom with social media icons or text, styled using Bootstrap’s utilities. Spacing, colors, and alignment will be adjusted using Bootstrap’s built-in utility classes. Finally, you will test the page’s responsiveness on different devices or browser window sizes to ensure the layout works well everywhere.
